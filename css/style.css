@@ -132,15 +132,7 @@ img { max-width: 100%; }
 }
 .front-photo img {
   grid-column: 2; grid-row: 1; width: 100%; height: auto; aspect-ratio: 1000 / 640; object-fit: cover; display: block;
-  filter: grayscale(.92) contrast(1.08) sepia(.12); transition: filter 1.2s ease;
 }
-.front-photo::after {
-  content: ""; grid-column: 2; grid-row: 1; pointer-events: none; mix-blend-mode: multiply; opacity: .5;
-  background: radial-gradient(rgba(29, 34, 48, .55) .9px, transparent 1.3px) 0 0 / 4px 4px;
-  transition: opacity 1.2s ease;
-}
-.front-photo:hover img { filter: none; }
-.front-photo:hover::after { opacity: .12; }
 .halftone {
   grid-row: 1; background: radial-gradient(var(--ink) 1.3px, transparent 1.7px) 0 0 / 8px 8px; opacity: .55;
 }
