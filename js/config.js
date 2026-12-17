@@ -103,6 +103,10 @@ window.GRAD_CONFIG = {
   // Có file nhạc riêng (có bản quyền hợp lệ) thì điền musicUrl, VD: "assets/music.mp3" — sẽ được ưu tiên.
   musicUrl: "",
   youtubeMusicId: "Z1D26z9l8y8", // youtube.com/watch?v=
+  // Zalo trên iPhone không phát được YouTube ngay trong trang (bật MV toàn màn hình),
+  // nên ở đó dùng bản SoundCloud này; không phát được thì tự chuyển sang hộp nhạc.
+  soundcloudFallbackUrl: "https://soundcloud.com/black-ice-forest/bau-troi-moi-spedup",
+  soundcloudFallbackTitle: "Bầu Trời Mới (Sped Up)",
   musicTitle: "Bầu Trời Mới",
   musicArtist: "Da LAB ft. Minh Tốc & Lam",
   builtInMusic: true, // false = tắt hẳn nhạc nền (khi musicUrl và youtubeMusicId đều trống)

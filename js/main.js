@@ -722,16 +722,55 @@
   }
 
   // ---------- Music ----------
+  // Zalo's in-app browser on iPhone doesn't allow inline video, so the hidden
+  // YouTube player would pop the music video up full screen there.
+  function forcesFullscreenVideo() {
+    const ua = navigator.userAgent;
+    const iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    return iOS && /Zalo/i.test(ua);
+  }
+
+  // Standing in for the YouTube song, so don't show its title.
+  function useMusicBoxLabels() {
+    setText("musicTitle", "Hộp nhạc tốt nghiệp");
+    setText("musicArtist", "Giai điệu nhỏ dành cho bạn", "");
+  }
+
+  // Tries `main`; the first time it fails to play, switches to the built-in music box for good.
+  function withMusicBoxFallback(main) {
+    let current = main;
+    let switched = false;
+    return {
+      play() {
+        return Promise.resolve(current.play()).catch((err) => {
+          if (switched || !window.createMusicBox) throw err;
+          switched = true;
+          try { main.pause(); } catch (_) { /* not started */ }
+          current = window.createMusicBox();
+          if (!current) throw err;
+          useMusicBoxLabels();
+          return current.play();
+        });
+      },
+      pause() { current.pause(); },
+    };
+  }
+
   function setupMusic() {
     let player = null;
     if (C.musicUrl) {
       const audio = $("music");
       audio.src = C.musicUrl;
       player = { play: () => audio.play(), pause: () => audio.pause() };
-    } else if (C.youtubeMusicId && window.createYouTubeMusic) {
+    } else if (C.youtubeMusicId && window.createYouTubeMusic && !forcesFullscreenVideo()) {
       player = window.createYouTubeMusic(C.youtubeMusicId);
+    } else if (C.youtubeMusicId && C.soundcloudFallbackUrl && window.createSoundCloudMusic) {
+      // Zalo on iPhone: SoundCloud (audio only); if it won't start, the music box takes over.
+      player = withMusicBoxFallback(window.createSoundCloudMusic(C.soundcloudFallbackUrl));
+      setText("musicTitle", C.soundcloudFallbackTitle || C.musicTitle);
     } else if (C.builtInMusic !== false && window.createMusicBox) {
       player = window.createMusicBox();
+      if (C.youtubeMusicId) useMusicBoxLabels();
     }
     if (!player) return null;
 
