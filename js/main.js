@@ -84,6 +84,11 @@
       $("pcStampDate").textContent = C.classOf || "";
     }
     setText("sdNote", C.saveTheDateNote);
+    const memo = C.saveTheDateMemo || {};
+    if (memo.text) {
+      setText("sdMemoTitle", memo.title);
+      setText("sdMemoText", memo.text);
+    } else $("sdMemo").hidden = true;
 
     const L = C.letter || {};
     setText("signOff", L.signOff);

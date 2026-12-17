@@ -105,6 +105,7 @@
     <!-- 2. SAVE THE DATE -->
     <section id="savedate" class="page page-alt">
       <div class="wrap">
+        <div class="cal-wrap">
         <div class="calendar reveal">
           <svg class="cal-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
             <path pathLength="1" d="M-420 170 C 100 130, 600 75, 1420 -10" />
@@ -124,7 +125,13 @@
           </div>
           <p class="cal-month" id="sdMonth"></p>
           <p class="cal-datelabel"><span class="initial">D</span>ate</p>
-        </div>  
+        </div>
+        <aside class="cal-memo reveal" id="sdMemo">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="memo-title" id="sdMemoTitle"></p>
+          <p class="memo-text" id="sdMemoText"></p>
+        </aside>
+        </div>
 
         <div class="countdown reveal" id="countdown">
           <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-label">ngày</span></div>

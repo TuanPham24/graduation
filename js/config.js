@@ -16,9 +16,9 @@ window.GRAD_CONFIG = {
   event: {
     // Dùng cho đồng hồ đếm ngược, ngày trên "báo" và lịch "Save the date".
     // VD: "2026-12-20T08:00:00+07:00"
-    dateTime: "2026-12-27T17:00:00+07:00",
+    dateTime: "2026-12-27T13:30:00+07:00",
     displayDate: "Chủ Nhật, 27/12/2026", // VD: "Chủ nhật, 20/12/2026"
-    displayTime: "17:00", // VD: "8:00 sáng"
+    displayTime: "13:30", // VD: "8:00 sáng"
     venueName: "Trường Đại học Giao Thông Vận Tải TP.HCM", // VD: "Hội trường A, Đại học ABC"
     venueAddress: "Số 2 Võ Oanh, P.Thạnh Mỹ Tây, TP.HCM", // VD: "268 Lý Thường Kiệt, Q.10, TP.HCM"
     mapUrl: "https://maps.app.goo.gl/N8LtzbQPNZ8UBdS66", // link Google Maps
@@ -28,6 +28,12 @@ window.GRAD_CONFIG = {
 
   // Ghi chú viết tay trên tờ lịch "Save the date".
   saveTheDateNote: "*Nhớ có mặt đúng giờ nha mọi người <3",
+
+  // Tờ giấy note dán bên trái tờ lịch. Để text "" sẽ ẩn tờ note.
+  saveTheDateMemo: {
+    title: "Hẹn 13:30 nha!",
+    text: "Vì lễ của mình sẽ kéo dài từ 15:00 - 20:00, nên mình muốn mời mọi người tới trước lễ để có thể chụp hình được (vì thế nên mình không mời mọi người đi ăn sau khi chụp được, mình sẽ sắp xếp 1 buổi sau). Mong mọi người thông cảm nha.",
+  },
 
   rsvpDeadline: "", // VD: "10/12/2026"
 

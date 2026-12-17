@@ -200,6 +200,41 @@ img { max-width: 100%; }
 .cal-note { font-family: var(--font-hand); font-size: clamp(.95rem, 2vw, 1.3rem); color: var(--ink-soft); margin: 4px 0 0 12%; transform: rotate(-7deg); transform-origin: left center; }
 .cal-month { right: 4%; top: 38%; width: 18%; text-align: center; font-family: var(--font-hand); font-size: clamp(1rem, 2.4vw, 1.6rem); color: var(--ink-soft); transform: rotate(-5deg); }
 
+/* taped memo in the empty left cell of the calendar */
+.cal-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+.cal-memo {
+  position: absolute; left: -7%; top: 37%; width: 27%; z-index: 2;
+  padding: 26px 18px 18px; background-color: var(--card);
+  background-image: repeating-linear-gradient(transparent 0 25px, rgba(95, 143, 208, .22) 25px 26px);
+  background-position: 0 24px; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--sky);
+  rotate: -4deg; transform: none;
+}
+.cal-memo[hidden] { display: none; }
+/* flutters in the breeze, pinned by the tape at the top */
+.cal-memo { transform-origin: 50% 0; animation: memoBreeze 7s ease-in-out 3s infinite; }
+.cal-memo .tape { animation: memoTape 7s ease-in-out 3s infinite; }
+@keyframes memoBreeze {
+  0%, 100% { transform: none; }
+  12% { transform: rotate(2.2deg) skewX(-1.5deg); }
+  22% { transform: rotate(-1.2deg) skewX(1deg); }
+  30% { transform: rotate(1.4deg) skewX(-.8deg); }
+  40% { transform: rotate(-.4deg); }
+  55% { transform: rotate(.6deg); }
+  68% { transform: rotate(-1.8deg) skewX(1.2deg); }
+  78% { transform: rotate(.9deg) skewX(-.6deg); }
+  88% { transform: rotate(-.3deg); }
+}
+@keyframes memoTape {
+  0%, 100% { transform: none; }
+  12%, 68% { transform: scaleY(.9); }
+  30%, 78% { transform: scaleY(1.04); }
+}
+.cal-memo.reveal { opacity: 0; translate: 0 14px; transition: opacity .7s ease 2s, translate .8s var(--ease) 2s; }
+.cal-memo.reveal.in { opacity: 1; translate: none; }
+.cal-memo .tape { top: -12px; left: 50%; margin-left: -37px; rotate: -3deg; }
+.memo-title { margin: 0; font-family: var(--font-hand); font-size: 1.45rem; line-height: 26px; color: var(--navy); }
+.memo-text { margin: 0; font-family: var(--font-hand); font-size: 1.06rem; line-height: 26px; color: var(--ink); }
+
 .countdown { display: flex; justify-content: center; gap: clamp(8px, 2vw, 16px); flex-wrap: wrap; margin: 76px 0 10px; }
 .cd-box {
   width: clamp(70px, 18vw, 96px); padding: 14px 0 10px; background: var(--card); border: 1.5px solid var(--ink);
@@ -874,6 +909,10 @@ body.gated .hero *, body.gated .hero { animation-play-state: paused !important; 
   .cal-body { width: 50%; top: 37%; }
   .cal-month { top: 38%; }
   .cal-datelabel { top: 72%; right: 0; }
+}
+@media (max-width: 1060px) {
+  .cal-memo { position: relative; left: auto; top: auto; width: auto; max-width: 400px; margin: 40px auto 0; rotate: -2deg; }
+  .cal-memo.reveal { transition-delay: .2s; }
 }
 @media (max-width: 600px) {
   .kid { width: 76px; }
