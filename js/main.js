@@ -279,6 +279,13 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     items.forEach((el) => io.observe(el));
+
+    // Pause the looping animations of sections that are off screen, so the
+    // phone isn't burning CPU (and battery) on things nobody can see.
+    const idleIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting));
+    }, { rootMargin: "200px 0px" });
+    document.querySelectorAll("header.hero, main > section").forEach((s) => idleIo.observe(s));
   }
 
   // ---------- Crayon kid ----------

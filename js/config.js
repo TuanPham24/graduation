@@ -61,7 +61,7 @@ window.GRAD_CONFIG = {
     ["assets/gallery/pic12.jpg", "assets/gallery/pic12@2x.jpg"],
     ["assets/gallery/pic13.jpg", "assets/gallery/pic13@2x.jpg"],
     ["assets/gallery/pic4.jpg", "assets/gallery/pic4@2x.jpg"],
-    ["assets/newpic.jpg", "assets/newpic.jpg"],
+    ["assets/gallery/newpic.jpg", "assets/gallery/newpic@2x.jpg"],
     ["assets/gallery/pic15.jpg", "assets/gallery/pic15@2x.jpg"],
     ["assets/gallery/pic16.jpg", "assets/gallery/pic16@2x.jpg"],
   ],
